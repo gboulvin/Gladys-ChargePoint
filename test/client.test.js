@@ -168,3 +168,19 @@ test('parseStation joins the names and lowercases the statuses', () => {
   assert.equal(station.status, 'available');
   assert.equal(station.ports[0].status, 'available');
 });
+
+test('every request carries a deadline', async () => {
+  const state = createChargePointState();
+  const fakeFetch = createFakeFetch(state);
+  const signals = [];
+  const client = new ChargePointClient({
+    username: 'u',
+    fetch: (url, init) => {
+      signals.push(init.signal);
+      return fakeFetch(url, init);
+    },
+  });
+  await client.discover();
+  assert.equal(signals.length, 1);
+  assert.ok(signals[0] instanceof AbortSignal);
+});

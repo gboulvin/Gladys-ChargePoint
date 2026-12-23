@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- A ChargePoint server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
+
 ## [1.0.0] - 2026-11-24
 
 ### Added

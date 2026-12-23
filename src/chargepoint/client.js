@@ -33,6 +33,10 @@ const USER_AGENT = 'gladys-chargepoint';
 const ACK_ATTEMPTS = 20;
 const ACK_INTERVAL_MS = 3000;
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function joinUrl(base, path) {
@@ -266,7 +270,11 @@ export class ChargePointClient {
    */
   async request(method, url, { json, expectOk = true, auth = true } = {}) {
     logger.debug(`[${method}] ${url.split('?')[0]}`);
-    const init = { method, headers: this.headers(auth) };
+    const init = {
+      method,
+      headers: this.headers(auth),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    };
     if (json !== undefined) {
       init.headers['content-type'] = 'application/json';
       init.body = JSON.stringify(json);
