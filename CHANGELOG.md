@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Security
+
+- Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
+
 ### Fixed
 
 - A ChargePoint server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
